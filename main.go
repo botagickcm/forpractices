@@ -27,10 +27,10 @@ func uploadTestFile(client *minio.Client, ctx context.Context, bucketName string
 		ContentType: contentType,
 	})
 	if err != nil {
-		log.Fatalf("Ошибка загрузки файла: %v", err)
+		log.Fatalf("ошибка загрузки файла: %v", err)
 	}
 
-	log.Printf("📤 Файл '%s' успешно загружен (размер: %d байт)\n", objectName, info.Size)
+	log.Printf("Файл успешно загружен '%s', размер: %d байт", objectName, info.Size)
 
 }
 func main() {
@@ -63,7 +63,7 @@ func main() {
 		}
 
 	} else {
-		log.Printf("Бакет создан успешно %s", bucketName)
+		log.Printf("бакет создан успешно %s", bucketName)
 	}
 	uploadTestFile(minioClient, ctx, bucketName)
 
